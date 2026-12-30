@@ -1,0 +1,26 @@
+# Lean and Lake
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.c.o
+*.trace
+
+# Local tools and credentials
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+.vscode/
+.idea/
+.direnv/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+*.swp
+*.log
+*.zip
+*.key
+*.pem

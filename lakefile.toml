@@ -1,0 +1,13 @@
+name = "PairLab"
+version = "0.1.0"
+description = "Lean 4 bounds on interaction order for single-phase inverse crystallization"
+license = "Apache-2.0"
+defaultTargets = ["PairLab"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PairLab"
