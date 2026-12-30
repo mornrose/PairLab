@@ -2,6 +2,17 @@
 
 These references identify background and related constructions. The Lean build uses the dependencies recorded in [lake-manifest.json](lake-manifest.json).
 
+## Five-Spots
+
+Plasma Lemon (project direction), [*Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups*](https://github.com/plasma-lemon/Five-Spots/blob/55e49aa2b44462f4c683631c03c79a4356e644e8/main.tex), v1.0, 29 December 2026. The [project credits](https://github.com/plasma-lemon/Five-Spots/blob/55e49aa2b44462f4c683631c03c79a4356e644e8/README.md#credit) attribute the proof, tests and text to ChatGPT.
+
+- **Finite groups.** Five-Spots gives the sharp worst-case binary reconstruction order `2r + 2` over finite abelian groups of rank `r ≥ 1`, with orientation fixed. At `r = 3`, its [binary upper bound](https://github.com/plasma-lemon/Five-Spots/blob/55e49aa2b44462f4c683631c03c79a4356e644e8/FiveSpotsComplete.lean#L7745-L7750) implies the recovery direction of [`Directed.generated_by_three`](PairLab/Directed.lean#L158). Translating the first offset to zero leaves at most seven further offsets. Repetitions do not affect binary occupancy counts.
+- **Real torus.** Combining that upper bound with PairLab's [finite compression](PairLab/Compression.lean#L199) and [transport of counts](PairLab/Directed.lean#L170) recovers [`Directed.torus_distinct`](PairLab/Directed.lean#L275). A separate local Lean check verified both implications against the linked revision. PairLab builds without Five-Spots.
+- **Lower-bound constructions.** Both projects use parity constraints and average over an auxiliary coordinate to hide the signal from a single observation. PairLab's [binary subsystem](PairLab/Binary.lean#L86) combines with three further subsystems and axis reflections to give the [order-31 energy tie](PairLab/OrderInterval.lean#L56).
+- **Scope.** The translation result alone does not supply PairLab's [degree-eight splitting on translation classes](PairLab/Classes.lean#L153) or the [single-phase interaction theorem](PairLab/Direct.lean#L15). The latter requires smooth, bounded, finite-range kernels and a unique minimum of energy per particle up to congruence.
+
+A local PairLab snapshot dated 27 December 2026 contains the order-eight reconstruction proof. We compared the two projects on 30 December 2026, the date of the [aiXiv deposit](https://aixiv.online/abs/2612.12749). We make no claim of publication priority.
+
 ## Reconstruction and indistinguishability
 
 - U. Grimm and M. Baake, [Homometric Point Sets and Inverse Problems](https://arxiv.org/abs/0808.0094). Autocorrelation and diffraction.
